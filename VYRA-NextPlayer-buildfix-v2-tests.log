@@ -1,0 +1,220 @@
+TAP version 13
+# Subtest: Capacitor package id and native Java packages agree
+ok 1 - Capacitor package id and native Java packages agree
+  ---
+  duration_ms: 37.415883
+  type: 'test'
+  ...
+# Subtest: Android OTG connection does not require browser IndexedDB
+ok 2 - Android OTG connection does not require browser IndexedDB
+  ---
+  duration_ms: 11.16983
+  type: 'test'
+  ...
+# Subtest: database upgrades preserve legacy stores and local archive keys
+ok 3 - database upgrades preserve legacy stores and local archive keys
+  ---
+  duration_ms: 19.64813
+  type: 'test'
+  ...
+# Subtest: video import writes original File data and records external path
+ok 4 - video import writes original File data and records external path
+  ---
+  duration_ms: 12.44362
+  type: 'test'
+  ...
+# Subtest: native video player has two playback engines
+ok 5 - native video player has two playback engines
+  ---
+  duration_ms: 2.963527
+  type: 'test'
+  ...
+# Subtest: SAF adapter closes read sessions and native plugin supports chunked writes
+ok 6 - SAF adapter closes read sessions and native plugin supports chunked writes
+  ---
+  duration_ms: 6.065419
+  type: 'test'
+  ...
+# Subtest: Native SAF writes verify every acknowledged chunk
+ok 7 - Native SAF writes verify every acknowledged chunk
+  ---
+  duration_ms: 4.925572
+  type: 'test'
+  ...
+# Subtest: Native SAF finalization never deletes a committed file on metadata-query failure
+ok 8 - Native SAF finalization never deletes a committed file on metadata-query failure
+  ---
+  duration_ms: 9.024269
+  type: 'test'
+  ...
+# Subtest: Capacitor app label is clean and matches the Android package
+ok 9 - Capacitor app label is clean and matches the Android package
+  ---
+  duration_ms: 9.536956
+  type: 'test'
+  ...
+# Subtest: manifest cache refresh failures cannot roll back a committed archive index
+ok 10 - manifest cache refresh failures cannot roll back a committed archive index
+  ---
+  duration_ms: 8.05893
+  type: 'test'
+  ...
+# Subtest: video import cleanup handles failures before record metadata is assembled
+ok 11 - video import cleanup handles failures before record metadata is assembled
+  ---
+  duration_ms: 13.896806
+  type: 'test'
+  ...
+# Subtest: native SAF lifecycle closes streams and removes only unfinished temporary writes
+ok 12 - native SAF lifecycle closes streams and removes only unfinished temporary writes
+  ---
+  duration_ms: 7.853326
+  type: 'test'
+  ...
+# Subtest: unknown SAF file length does not create an unsafe truncated HTTP range response
+ok 13 - unknown SAF file length does not create an unsafe truncated HTTP range response
+  ---
+  duration_ms: 1.504647
+  type: 'test'
+  ...
+# Subtest: GitHub Actions builds on every push and uses the nested source directory
+ok 14 - GitHub Actions builds on every push and uses the nested source directory
+  ---
+  duration_ms: 0.964808
+  type: 'test'
+  ...
+# Subtest: Native SAF cleans staged files when a writable stream cannot be opened
+ok 15 - Native SAF cleans staged files when a writable stream cannot be opened
+  ---
+  duration_ms: 2.077766
+  type: 'test'
+  ...
+# Subtest: SAF root grant is committed before the previous grant can be released
+ok 16 - SAF root grant is committed before the previous grant can be released
+  ---
+  duration_ms: 3.68873
+  type: 'test'
+  ...
+# Subtest: Android video import copies content URIs natively without Base64 through WebView
+ok 17 - Android video import copies content URIs natively without Base64 through WebView
+  ---
+  duration_ms: 23.231235
+  type: 'test'
+  ...
+# Subtest: VYRA native player uses a file descriptor and retries LibVLC with software decoding
+ok 18 - VYRA native player uses a file descriptor and retries LibVLC with software decoding
+  ---
+  duration_ms: 9.25402
+  type: 'test'
+  ...
+# Subtest: VYRA web source is split into external CSS and focused JavaScript modules
+ok 19 - VYRA web source is split into external CSS and focused JavaScript modules
+  ---
+  duration_ms: 17.133247
+  type: 'test'
+  ...
+# Subtest: Android adapter exposes native import APIs and the source keeps Base64 fallback chunks bounded
+ok 20 - Android adapter exposes native import APIs and the source keeps Base64 fallback chunks bounded
+  ---
+  duration_ms: 6.812505
+  type: 'test'
+  ...
+# Subtest: clean Android build regenerates the bridge before running tests and Gradle
+ok 21 - clean Android build regenerates the bridge before running tests and Gradle
+  ---
+  duration_ms: 2.543065
+  type: 'test'
+  ...
+# Subtest: LibVLC player label reflects the active hardware/software and source attempt
+ok 22 - LibVLC player label reflects the active hardware/software and source attempt
+  ---
+  duration_ms: 1.669351
+  type: 'test'
+  ...
+# Subtest: Native Java color literals stay within valid integer/long widths
+ok 23 - Native Java color literals stay within valid integer/long widths
+  ---
+  duration_ms: 8.71417
+  type: 'test'
+  ...
+# Subtest: Native player exposes real Media3 and LibVLC audio/subtitle track selectors
+ok 24 - Native player exposes real Media3 and LibVLC audio/subtitle track selectors
+  ---
+  duration_ms: 13.340238
+  type: 'test'
+  ...
+# Subtest: Native video player declares the toast helper used by audio/subtitle selectors
+ok 25 - Native video player declares the toast helper used by audio/subtitle selectors
+  ---
+  duration_ms: 5.523436
+  type: 'test'
+  ...
+# Subtest: Native player UI is based on NextPlayer-derived Compose controls and preserves the existing engines
+ok 26 - Native player UI is based on NextPlayer-derived Compose controls and preserves the existing engines
+  ---
+  duration_ms: 2.484869
+  type: 'test'
+  ...
+# Subtest: Compose player uses compatible pointer, bottom-sheet, and Android view APIs
+ok 27 - Compose player uses compatible pointer, bottom-sheet, and Android view APIs
+  ---
+  duration_ms: 1.139777
+  type: 'test'
+  ...
+# Subtest: Native playlist resolves metadata through SAF without moving video bytes over the JS bridge
+ok 28 - Native playlist resolves metadata through SAF without moving video bytes over the JS bridge
+  ---
+  duration_ms: 2.388356
+  type: 'test'
+  ...
+# Subtest: Clean Android preparation enables Compose and the native player permissions
+ok 29 - Clean Android preparation enables Compose and the native player permissions
+  ---
+  duration_ms: 1.062203
+  type: 'test'
+  ...
+# Subtest: Player gesture sampling avoids recomposition and preserves long-press speed restoration
+ok 30 - Player gesture sampling avoids recomposition and preserves long-press speed restoration
+  ---
+  duration_ms: 1.203241
+  type: 'test'
+  ...
+# Subtest: Player gesture levels start from the device volume and brightness instead of arbitrary defaults
+ok 31 - Player gesture levels start from the device volume and brightness instead of arbitrary defaults
+  ---
+  duration_ms: 7.215982
+  type: 'test'
+  ...
+# Subtest: Player controls keep their press collector stable across playback refreshes
+ok 32 - Player controls keep their press collector stable across playback refreshes
+  ---
+  duration_ms: 2.321707
+  type: 'test'
+  ...
+# Subtest: Player top controls adapt to narrow Android screens without crowding the title
+ok 33 - Player top controls adapt to narrow Android screens without crowding the title
+  ---
+  duration_ms: 3.751223
+  type: 'test'
+  ...
+# Subtest: Full-screen gestures do not steal touches from visible top and bottom controls
+ok 34 - Full-screen gestures do not steal touches from visible top and bottom controls
+  ---
+  duration_ms: 1.292623
+  type: 'test'
+  ...
+# Subtest: LibVLC playback speed uses the void Java API without boolean setRate expressions
+ok 35 - LibVLC playback speed uses the void Java API without boolean setRate expressions
+  ---
+  duration_ms: 1.413663
+  type: 'test'
+  ...
+1..35
+# tests 35
+# suites 0
+# pass 35
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 419.503756
