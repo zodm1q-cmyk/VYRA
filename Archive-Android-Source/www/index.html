@@ -1,0 +1,428 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#f4f6f8">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="کتابخانهٔ شخصی شخصیت‌ها، عکس‌ها و ویدئوها">
+  <title>آرشیو شخصیت‌ها</title>
+  <script>
+    try {
+      if (localStorage.getItem('archive:theme') === 'dark') {
+        document.documentElement.dataset.theme = 'dark';
+        document.documentElement.style.colorScheme = 'dark';
+      }
+    } catch (_) {}
+  </script>
+  <link rel="stylesheet" href="./css/app.css">
+</head>
+<body>
+<div class="static-wallpaper" id="staticWallpaper" aria-hidden="true"></div>
+<div class="ambient-layer" aria-hidden="true">
+  <div class="ambient-orb one"></div>
+  <div class="ambient-orb two"></div>
+</div>
+<div class="app-shell" data-nav="characters">
+  <header class="identity">
+    <div class="mark" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none">
+        <path d="M16 3.5 27 9.2v13.6L16 28.5 5 22.8V9.2L16 3.5Z" stroke="currentColor" stroke-width="1.6"/>
+        <path d="M16 8.2 23 12v8L16 24l-7-4v-8l7-3.8Z" fill="currentColor" opacity=".16"/>
+        <path d="M16 8.2v15.8M9 12l7 4 7-4" stroke="currentColor" stroke-width="1.4"/>
+      </svg>
+    </div>
+    <div>
+      <h1 id="pageTitle">کتابخانهٔ شخصیت‌ها</h1>
+    </div>
+    <span class="identity-spacer" aria-hidden="true"></span>
+    <button class="sfx-toggle-btn" id="soundToggleBtn" type="button" aria-label="قطع یا وصل افکت صدا" aria-pressed="true" title="افکت صدا">
+      <svg class="sfx-icon-on" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+        <path d="M15.5 8.8a4.5 4.5 0 0 1 0 6.4"></path>
+        <path d="M18.5 6.2a8.2 8.2 0 0 1 0 11.6"></path>
+      </svg>
+      <svg class="sfx-icon-off" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+        <path d="m16 9 5 6M21 9l-5 6"></path>
+      </svg>
+      <span id="soundToggleLabel">صدا</span>
+    </button>
+  </header>
+  <main>
+    <section id="homeView" class="view" aria-hidden="false">
+      <section class="home-pane" id="charactersPane" role="tabpanel" aria-labelledby="charactersTabBtn">
+        <div class="toolbar">
+          <label class="search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5" stroke-linecap="round"></path></svg>
+            <input id="searchInput" class="search-input" type="search" placeholder="جست‌وجوی شخصیت" autocomplete="off" aria-label="جست‌وجوی شخصیت">
+            <button class="search-clear" id="searchClearBtn" type="button" aria-label="پاک کردن جست‌وجو">×</button>
+          </label>
+          <div class="segmented" id="characterSortControl" role="group" aria-label="مرتب‌سازی شخصیت‌ها">
+            <button type="button" class="is-active" data-character-sort="newest">جدیدترین</button>
+            <button type="button" data-character-sort="videos">بیشترین ویدئو</button>
+            <button type="button" data-character-sort="alpha">الفبا</button>
+          </div>
+        </div>
+        <div class="character-grid" id="characterGrid" aria-live="polite">
+          <div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div><div class="skeleton-card"></div>
+        </div>
+        <div class="storage-note" hidden><span class="status-dot"></span><span id="storageStatus">در حال آماده‌سازی حافظه…</span></div>
+      </section>
+
+      <section class="home-pane" id="randomVideosPane" role="tabpanel" aria-labelledby="randomVideosTabBtn" aria-hidden="true" inert hidden>
+        <div class="toolbar random-video-toolbar">
+          <label class="search-wrap">
+            <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9"><circle cx="10.8" cy="10.8" r="6.8"></circle><path d="m16 16 5 5" stroke-linecap="round"></path></svg>
+            <input id="randomVideoSearch" class="search-input" type="search" placeholder="جست‌وجوی ویدئو" autocomplete="off" aria-label="جست‌وجوی ویدئوهای آزاد">
+            <button class="search-clear" id="randomSearchClearBtn" type="button" aria-label="پاک کردن جست‌وجو">×</button>
+          </label>
+          <div class="home-more-wrap">
+            <button class="more-btn" id="randomVideoMoreBtn" type="button" aria-label="تنظیمات ویدئوهای آزاد" aria-haspopup="true" aria-expanded="false" aria-controls="randomVideoMoreMenu">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+            </button>
+            <div class="more-menu random-video-menu" id="randomVideoMoreMenu" role="menu" hidden>
+              <button id="toggleRandomMobilePreviewBtn" class="mobile-preview-toggle" type="button" role="menuitemcheckbox" aria-checked="true" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="3"></rect><path d="M10 18h4"></path><path d="m10 8 5 3-5 3V8Z"></path></svg>
+                <span class="mobile-preview-toggle-label" id="randomMobilePreviewToggleLabel">پیش‌نمایش خودکار ویدئو: روشن</span>
+                <span class="mobile-preview-switch" aria-hidden="true"><span></span></span>
+              </button>
+              <button id="toggleRandomVideoSortBtn" type="button" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M7 12h13M10 17h10"></path></svg>
+                <span id="randomVideoSortLabel">مرتب‌سازی: جدیدترین</span>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="video-list random-video-grid" id="randomVideoGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="home-pane" id="studioPane" role="tabpanel" aria-labelledby="studioTabBtn" aria-hidden="true" inert hidden>
+      <section class="drive-panel" id="externalDrivePanel" data-state="disconnected" aria-label="وضعیت هارد">
+        <div class="drive-orb" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="M7 15h.01M11 15h.01M15 15h.01M7 8h10"></path></svg></div>
+        <div class="drive-meta">
+          <div class="drive-title-row"><strong class="drive-title">جزیرهٔ حافظه</strong><span class="drive-status-pill" id="externalDriveStatus">در انتظار اتصال</span></div>
+        </div>
+        <button class="drive-action-btn" id="connectExternalDriveBtn" type="button"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 16V4m-5 5 5-5 5 5"></path><path d="M5 14v5a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-5"></path></svg><span>اتصال هارد</span></button>
+      </section>
+
+        <details class="archive-disclosure" id="archiveDisclosure" aria-label="نمای کلی آرشیو">
+          <summary class="archive-disclosure-summary">
+            <span class="archive-disclosure-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19V5m0 14h16"/><path d="m7 15 3-4 3 2 4-6"/></svg></span>
+            <span class="archive-disclosure-copy"><strong>نمای کلی آرشیو</strong><small id="archiveDisclosureSummary">شمارش شخصیت‌ها، ویدئوها و حجم فایل‌ها</small></span>
+            <svg class="archive-disclosure-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="archive-disclosure-body"><div class="archive-disclosure-inner" role="region" aria-label="آمار و جزئیات آرشیو" tabindex="0">
+        <section class="archive-overview" aria-label="جزئیات آمار آرشیو">
+          <div class="archive-overview-head">
+            <h2 class="archive-overview-title">جزئیات فضای ذخیره‌سازی</h2>
+            <button class="archive-refresh-btn" id="refreshArchiveStatsBtn" type="button" aria-label="به‌روزرسانی آمار آرشیو" title="به‌روزرسانی آمار"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20 7v5h-5"/><path d="M4 17v-5h5"/><path d="M5.6 9a7 7 0 0 1 11.6-2L20 12M4 12l2.8 5a7 7 0 0 0 11.6-2"/></svg></button>
+          </div>
+          <div class="archive-overview-grid">
+            <article class="archive-stat featured"><div><span class="archive-stat-label">حجم کل آرشیو</span><strong class="archive-stat-value" id="archiveStatTotalSize">در حال محاسبه…</strong><span class="archive-stat-sub" id="archiveStatTotalSub">عکس‌ها و ویدئوهای ذخیره‌شده</span></div><svg viewBox="0 0 56 56" width="54" height="54" fill="none" aria-hidden="true"><path d="M9 15.5A5.5 5.5 0 0 1 14.5 10h27A5.5 5.5 0 0 1 47 15.5v25a5.5 5.5 0 0 1-5.5 5.5h-27A5.5 5.5 0 0 1 9 40.5v-25Z" stroke="white" stroke-opacity=".7" stroke-width="2"/><path d="M9 21h38M17 35h8" stroke="white" stroke-width="2.5" stroke-linecap="round"/><circle cx="39" cy="35" r="3" fill="white" fill-opacity=".9"/></svg></article>
+            <article class="archive-stat"><span class="archive-stat-label">شخصیت‌ها</span><strong class="archive-stat-value" id="archiveStatCharacters">—</strong><span class="archive-stat-sub" id="archiveStatPhotos">— عکس</span></article>
+            <article class="archive-stat"><span class="archive-stat-label">کل ویدئوها</span><strong class="archive-stat-value" id="archiveStatVideos">—</strong><span class="archive-stat-sub">تمام مجموعه‌ها</span></article>
+            <article class="archive-stat"><span class="archive-stat-label">ویدئوهای شخصیت‌ها</span><strong class="archive-stat-value" id="archiveStatCharacterVideos">—</strong><span class="archive-stat-sub">وابسته به شخصیت</span></article>
+            <article class="archive-stat"><span class="archive-stat-label">ویدئوهای رندوم</span><strong class="archive-stat-value" id="archiveStatRandomVideos">—</strong><span class="archive-stat-sub">بدون شخصیت مشخص</span></article>
+            <article class="archive-stat"><span class="archive-stat-label">حجم ویدئوها</span><strong class="archive-stat-value" id="archiveStatVideoSize">—</strong><span class="archive-stat-sub">مجموع فایل‌های ویدئویی</span></article>
+            <article class="archive-stat"><span class="archive-stat-label">حجم عکس‌ها</span><strong class="archive-stat-value" id="archiveStatImageSize">—</strong><span class="archive-stat-sub">عکس پروفایل شخصیت‌ها</span></article>
+          </div>
+          <div class="archive-usage">
+            <div class="archive-ring" id="archiveStorageRing" role="img" aria-label="ترکیب حجم عکس‌ها و ویدئوها"><div class="archive-ring-center"><strong id="archiveVideoShare">۰٪</strong><span>ویدئو</span></div></div>
+            <div class="archive-usage-legend">
+              <div class="archive-usage-item"><span class="archive-usage-label"><i class="archive-usage-dot"></i>سهم ویدئوها</span><strong id="archiveVideoShareSize">—</strong></div>
+              <div class="archive-usage-item"><span class="archive-usage-label"><i class="archive-usage-dot image"></i>سهم عکس‌ها</span><strong id="archiveImageShareSize">—</strong></div>
+            </div>
+          </div>
+          <div class="archive-overview-foot" id="archiveStatsUpdatedAt">آمار از اطلاعات ذخیره‌شده خوانده می‌شود.</div>
+        </section>
+          </div></div>
+        </details>
+
+        <section class="studio-board">
+          <div>
+            <h2>استودیوی پشتیبان</h2>
+          </div>
+          <div class="composition" aria-label="ترکیب تعدادی فهرست">
+            <div class="composition-track"><span id="compositionFill"></span></div>
+            <div class="composition-legend"><span><i class="swatch ice"></i>ویدئوهای آزاد</span><span><i class="swatch sand"></i>شخصیت‌ها</span></div>
+          </div>
+          <button class="archive-export-btn" id="exportArchiveBtn" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v11m-5-5 5 5 5-5"></path><path d="M4 16v4h16v-4"></path></svg>
+            ساخت بکاپ ZIP
+          </button>
+        </section>
+      </section>
+      <span id="characterCount" hidden>۰ شخصیت</span>
+    </section>
+
+    <section id="detailView" class="view hidden-view" aria-hidden="true" inert>
+      <div class="detail-topbar">
+        <button class="back-btn" id="backHome" type="button">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m15 18-6-6 6-6"></path></svg>
+          بازگشت
+        </button>
+        <div class="detail-topbar-actions">
+          <button class="primary-btn video-add" id="topbarAddVideo" type="button">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+            <span>افزودن ویدئو</span>
+          </button>
+          <div class="more-wrap">
+            <button class="more-btn" id="characterMoreBtn" type="button" aria-label="گزینه‌های شخصیت" aria-haspopup="true" aria-expanded="false" aria-controls="characterMoreMenu">
+              <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="5" cy="12" r="1.8"></circle><circle cx="12" cy="12" r="1.8"></circle><circle cx="19" cy="12" r="1.8"></circle></svg>
+            </button>
+            <div class="more-menu" id="characterMoreMenu" role="menu" hidden>
+              <button id="editCharacterBtn" type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m14 5 5 5M4 20l4.3-.9L19 8.4a2.1 2.1 0 0 0-3-3L5.3 16.1 4 20Z"></path></svg> ویرایش شخصیت</button>
+              <button id="exportCharacterVideosMenuBtn" type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12m-5-5 5 5 5-5"></path><path d="M4 17v4h16v-4"></path></svg> استخراج ویدئوهای این شخصیت</button>
+              <button id="toggleMobilePreviewBtn" class="mobile-preview-toggle" type="button" role="menuitemcheckbox" aria-checked="true" aria-label="تغییر پیش‌نمایش خودکار ویدئو در گوشی" hidden>
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="2.8" width="14" height="18.4" rx="3"></rect><path d="M10 18h4"></path><path d="m10 8 5 3-5 3V8Z"></path></svg>
+                <span class="mobile-preview-toggle-label" id="mobilePreviewToggleLabel">پیش‌نمایش خودکار ویدئو: روشن</span>
+                <span class="mobile-preview-switch" aria-hidden="true"><span></span></span>
+              </button>
+              <button class="danger" id="deleteCharacterBtn" type="button" role="menuitem"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg> حذف شخصیت</button>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="character-detail-header" id="characterDetailHeader" aria-labelledby="characterHeaderTitle">
+        <img class="header-bg-blur" id="characterHeaderBg" alt="" aria-hidden="true" decoding="async">
+        <div class="header-avatar-ring">
+          <div class="header-avatar-inner">
+            <img class="header-avatar-bg" id="characterHeaderAvatarBg" alt="" aria-hidden="true" decoding="async">
+            <img class="header-avatar-img" id="characterHeaderAvatar" alt="تصویر شخصیت" decoding="async">
+            <span class="header-avatar-placeholder" id="characterHeaderPlaceholder" aria-hidden="true">✦</span>
+          </div>
+        </div>
+        <div class="header-meta">
+          <h2 class="header-title" id="characterHeaderTitle">شخصیت من</h2>
+          <div class="header-sub" id="characterHeaderSubtitle">مجموعهٔ اختصاصی</div>
+          <div class="header-video-count" id="characterHeaderVideoCount" aria-live="polite">۰ ویدئو</div>
+        </div>
+      </div>
+      <div class="video-list" id="videoList" aria-live="polite"></div>
+    </section>
+  </main>
+</div>
+<canvas class="backdrop refractive-backdrop" id="refractiveBackdrop" aria-hidden="true"></canvas>
+<canvas class="glass refractive-glass" id="refractiveGlass" aria-hidden="true"></canvas>
+<nav class="liquid-dock tabs" id="liquidDock" aria-label="ناوبری آرشیو">
+  <span class="dock-indicator" id="dockIndicator" aria-hidden="true"></span>
+  <div class="row">
+    <button class="home-tab is-active" id="charactersTabBtn" type="button" role="tab" aria-selected="true" aria-controls="charactersPane">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="3.5" width="7" height="9" rx="1.6"></rect><rect x="13.5" y="3.5" width="7" height="6" rx="1.6"></rect><rect x="13.5" y="12" width="7" height="8.5" rx="1.6"></rect><rect x="3.5" y="15" width="7" height="5.5" rx="1.6"></rect></svg>
+      <span data-glass-label>شخصیت</span>
+      <span class="tab-count" id="characterTabCount">۰</span>
+    </button>
+    <button class="home-tab" id="randomVideosTabBtn" type="button" role="tab" aria-selected="false" aria-controls="randomVideosPane">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2.5"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg>
+      <span data-glass-label>ویدئوها</span>
+      <span class="tab-count" id="randomVideoTabCount">۰</span>
+    </button>
+    <button class="dock-plus" id="dockPlusBtn" type="button" aria-label="افزودن" title="افزودن">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"></path></svg>
+    </button>
+    <button class="home-tab" id="studioTabBtn" type="button" role="tab" aria-selected="false" aria-controls="studioPane">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3.5" y="5" width="17" height="14" rx="2.5"></rect><path d="M7 15h.01M11 15h.01M15 15h.01M7 9h10"></path></svg>
+      <span data-glass-label>هارد</span>
+    </button>
+    <button class="theme-toggle" id="themeToggleBtn" type="button" aria-label="فعال کردن تم تاریک" aria-pressed="false">
+      <svg class="theme-icon theme-icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.2 15.1A8.3 8.3 0 0 1 8.9 3.8 8.5 8.5 0 1 0 20.2 15.1Z"></path></svg>
+      <svg class="theme-icon theme-icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"></circle><path d="M12 2v2m0 16v2M4.93 4.93l1.42 1.42m11.3 11.3 1.42 1.42M2 12h2m16 0h2M4.93 19.07l1.42-1.42m11.3-11.3 1.42-1.42"></path></svg>
+      <span id="themeToggleLabel" data-glass-label>تاریک</span>
+    </button>
+  </div>
+</nav>
+<button class="primary-btn" id="toolbarAddCharacter" type="button" hidden>شخصیت جدید</button>
+<button class="primary-btn" id="toolbarAddRandomVideo" type="button" hidden>افزودن ویدئو</button>
+
+<!-- Add / edit character -->
+  <div class="modal-backdrop" id="characterModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="characterModalTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="modal-head">
+        <div><h2 id="characterModalTitle">یک شخصیت تازه بساز</h2><p id="characterModalHint">عکس و اسمش رو وارد کن تا به مجموعه‌ات اضافه بشه.</p></div>
+        <button class="close-btn" data-close="characterModal" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <form id="characterForm" novalidate>
+        <label class="upload-zone" id="imageDropZone">
+          <input id="characterImageInput" type="file" accept="image/*" aria-label="انتخاب عکس شخصیت">
+          <img class="upload-preview" id="characterImagePreview" alt="پیش‌نمایش تصویر">
+          <div class="upload-overlay"><strong>تغییر عکس شخصیت</strong><small>برای انتخاب عکس جدید لمس کن</small></div>
+          <div class="upload-placeholder" id="uploadPlaceholder"><div class="upload-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"></rect><circle cx="8.5" cy="8.5" r="1.5"></circle><path d="m21 15-5-5L5 21"></path></svg></div><strong>عکس شخصیت رو انتخاب کن</strong><small>از گالری یا حافظه گوشی · JPG، PNG و WebP</small></div>
+        </label>
+        <label class="field-label" for="characterNameInput">اسم شخصیت</label>
+        <input id="characterNameInput" class="text-input" type="text" maxlength="50" placeholder="مثلاً: آریا، لونا..." required autocomplete="off">
+        <div class="file-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"></path></svg> عکس شخصیت‌های جدید روی هارد ذخیره می‌شود؛ عکس‌های قدیمی گوشی دست‌نخورده باقی می‌مانند.</div>
+        <div class="modal-actions">
+          <button class="primary-btn" type="submit" id="saveCharacterBtn">
+            <span id="saveCharacterBtnLabel">اضافه کردن شخصیت</span>
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m5 12 5 5L20 7"></path></svg>
+          </button>
+          <button class="secondary-btn" type="button" data-close="characterModal">انصراف</button>
+        </div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Add videos -->
+  <div class="modal-backdrop" id="videoModal" hidden>
+    <section class="modal" role="dialog" aria-modal="true" aria-labelledby="videoModalTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="modal-head">
+        <div><h2 id="videoModalTitle">ویدئو اضافه کن</h2><p>یک یا چند فایل ویدئویی از حافظه دستگاه انتخاب کن.</p></div>
+        <button class="close-btn" data-close="videoModal" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <label class="upload-zone" for="videoFilesInput">
+        <input id="videoFilesInput" type="file" accept="*/*" multiple aria-label="انتخاب فایل ویدئو">
+        <div class="upload-placeholder"><div class="upload-symbol"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"></rect><path d="m10 9 5 3-5 3V9Z"></path></svg></div><strong>انتخاب ویدئو از دستگاه</strong><small>می‌تونی چند ویدئو رو با هم انتخاب کنی</small></div>
+      </label>
+      <div class="progress-wrap transfer-progress" id="videoProgress">
+        <div class="transfer-progress-head"><div class="transfer-progress-title"><strong id="videoProgressTitle">کپی مستقیم روی هارد</strong><small id="videoProgressFile">در انتظار شروع انتقال…</small></div><strong class="transfer-percent" id="videoProgressPercent">۰٪</strong></div>
+        <div class="transfer-track"><span id="videoProgressBar"></span></div>
+        <div class="transfer-metrics">
+          <div class="transfer-metric"><span>انتقال‌یافته</span><strong id="videoProgressBytes">۰ B / ۰ B</strong></div>
+          <div class="transfer-metric"><span>سرعت لحظه‌ای</span><strong id="videoProgressSpeed">—</strong></div>
+          <div class="transfer-metric"><span>زمان باقی‌مانده</span><strong id="videoProgressEta">—</strong></div>
+        </div>
+        <div class="progress-label" id="videoProgressLabel">فایل مستقیماً از منبع به هارد نوشته می‌شود.</div>
+      </div>
+      <div class="file-hint"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12m-5-5 5 5 5-5M4 17v3h16v-3"></path></svg> فایل ویدئو و عکس شخصیت‌های جدید مستقیماً روی هارد ذخیره می‌شوند؛ فقط مشخصات و بندانگشتی‌ها روی گوشی می‌مانند.</div>
+      <div class="modal-actions"><button class="secondary-btn" type="button" data-close="videoModal">بستن</button></div>
+    </section>
+  </div>
+
+  <!-- Rename video -->
+  <div class="modal-backdrop" id="videoRenameModal" hidden>
+    <section class="modal compact-action-modal" role="dialog" aria-modal="true" aria-labelledby="videoRenameTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="modal-head">
+        <div><h2 id="videoRenameTitle">تغییر نام ویدئو</h2><p>نام جدید برای این ویدئو انتخاب کن.</p></div>
+        <button class="close-btn" data-close="videoRenameModal" type="button" aria-label="بستن"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <form id="videoRenameForm" novalidate>
+        <label class="field-label" for="videoRenameInput">نام ویدئو</label>
+        <input id="videoRenameInput" class="text-input" type="text" maxlength="180" required autocomplete="off" placeholder="نام ویدئو">
+        <div class="modal-actions"><button class="primary-btn" type="submit" id="saveVideoRenameBtn">ذخیره نام</button><button class="secondary-btn" type="button" data-close="videoRenameModal">انصراف</button></div>
+      </form>
+    </section>
+  </div>
+
+  <!-- Custom video delete confirmation -->
+  <div class="modal-backdrop" id="videoDeleteConfirmModal" hidden>
+    <section class="modal compact-action-modal confirm-modal" role="dialog" aria-modal="true" aria-labelledby="videoDeleteConfirmTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="confirm-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v6m6-6v6"></path></svg></div>
+      <div class="modal-head confirm-head"><div><h2 id="videoDeleteConfirmTitle">حذف ویدئو؟</h2><p id="videoDeleteConfirmText">این ویدئو برای همیشه از آرشیو حذف می‌شود.</p></div></div>
+      <div class="modal-actions"><button class="danger-confirm-btn" id="confirmVideoDeleteBtn" type="button">حذف ویدئو</button><button class="secondary-btn" type="button" data-close="videoDeleteConfirmModal">انصراف</button></div>
+    </section>
+  </div>
+
+  <!-- Full archive export -->
+  <div class="modal-backdrop" id="archiveExportModal" hidden>
+    <section class="modal compact-action-modal" role="dialog" aria-modal="true" aria-labelledby="archiveExportTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="modal-head">
+        <div><h2 id="archiveExportTitle">خروجی کامل آرشیو</h2><p>یک نسخه ZIP از شخصیت‌ها، عکس‌ها، ویدئوهای شخصیت‌ها و ویدئوهای رندوم تهیه می‌شود.</p></div>
+        <button class="close-btn" data-close="archiveExportModal" type="button" aria-label="بستن" id="archiveExportCloseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div class="archive-export-stats" id="archiveExportStats">
+        <div class="archive-export-stat"><strong id="archiveExportCharacterCount">—</strong><span>شخصیت</span></div>
+        <div class="archive-export-stat"><strong id="archiveExportImageCount">—</strong><span>عکس</span></div>
+        <div class="archive-export-stat"><strong id="archiveExportVideoCount">—</strong><span>ویدئو</span></div>
+        <div class="archive-export-stat"><strong id="archiveExportSize">—</strong><span>حجم فایل‌ها</span></div>
+      </div>
+      <p id="archiveExportMessage" class="modal-note">فایل ZIP یک کپی مستقل است؛ اطلاعات اصلی داخل برنامه حذف یا جابه‌جا نمی‌شوند.</p>
+      <div class="progress-wrap transfer-progress archive-export-progress" id="archiveExportProgressWrap">
+        <div class="transfer-progress-head"><div class="transfer-progress-title"><strong id="archiveExportProgressTitle">ساخت آرشیو ZIP</strong><small id="archiveExportProgressFile">در حال آماده‌سازی…</small></div><strong class="transfer-percent" id="archiveExportPercent">۰٪</strong></div>
+        <div class="transfer-track"><span id="archiveExportProgressBar"></span></div>
+        <div class="transfer-metrics">
+          <div class="transfer-metric"><span>پردازش‌شده</span><strong id="archiveExportBytes">۰ B / ۰ B</strong></div>
+          <div class="transfer-metric"><span>سرعت پردازش</span><strong id="archiveExportSpeed">—</strong></div>
+          <div class="transfer-metric"><span>زمان باقی‌مانده</span><strong id="archiveExportEta">—</strong></div>
+        </div>
+        <div class="progress-label" id="archiveExportProgressLabel">فایل‌ها بدون فشرده‌سازی مجددِ ویدئوها در ZIP بسته‌بندی می‌شوند.</div>
+      </div>
+      <div class="archive-export-warning">ویدئوها و عکس‌ها با محتوای اصلی داخل ZIP قرار می‌گیرند و دوباره فشرده‌سازی تصویری نمی‌شوند؛ بنابراین حجم ZIP ممکن است نزدیک به حجم فعلی آرشیو باشد. هنگام ساخت فایل، صفحه را نبند.</div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="archiveExportStartBtn" type="button">ساخت فایل ZIP</button>
+        <button class="secondary-btn" data-close="archiveExportModal" id="archiveExportCancelBtn" type="button">بستن</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Per-character video ZIP export -->
+  <div class="modal-backdrop" id="characterExportModal" hidden>
+    <section class="modal compact-action-modal" role="dialog" aria-modal="true" aria-labelledby="characterExportTitle">
+      <span class="sheet-grabber" aria-hidden="true"></span>
+      <div class="modal-head">
+        <div><h2 id="characterExportTitle">استخراج ویدئوهای این شخصیت</h2><p id="characterExportHint">ویدئوهای همین شخصیت در یک فایل ZIP مستقل قرار می‌گیرند.</p></div>
+        <button class="close-btn" data-close="characterExportModal" type="button" aria-label="بستن" id="characterExportCloseBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 6 12 12M18 6 6 18"></path></svg></button>
+      </div>
+      <div class="archive-export-stats">
+        <div class="archive-export-stat"><strong id="characterExportVideoCount">—</strong><span>ویدئوی قابل استخراج</span></div>
+        <div class="archive-export-stat"><strong id="characterExportSize">—</strong><span>حجم فایل‌های اصلی</span></div>
+      </div>
+      <p id="characterExportMessage" class="modal-note">فایل‌های اصلی بدون تغییر در ZIP قرار می‌گیرند.</p>
+      <div class="progress-wrap" id="characterExportProgressWrap">
+        <div class="progress-line"><span id="characterExportProgressBar"></span></div>
+        <div class="progress-label" id="characterExportProgressLabel">آماده‌سازی…</div>
+      </div>
+      <div class="archive-export-warning">این خروجی فقط شامل ویدئوهای همین شخصیت است. فایل‌ها بدون تبدیل مجدد و بدون افت کیفیت داخل ZIP قرار می‌گیرند تا استخراج سریع‌تر انجام شود.</div>
+      <div class="modal-actions">
+        <button class="primary-btn" id="characterExportStartBtn" type="button">ساخت فایل ZIP</button>
+        <button class="secondary-btn" data-close="characterExportModal" id="characterExportCancelBtn" type="button">بستن</button>
+      </div>
+    </section>
+  </div>
+
+  <!-- Local player -->
+  <div class="player-backdrop" id="playerModal" hidden>
+    <div class="player-shell">
+      <div class="player-stage" id="playerStage">
+        <video id="playerVideo" playsinline preload="metadata"></video>
+        <div class="player-topline">
+          <strong id="playerOverlayTitle">عنوان ویدئو</strong>
+          <button class="player-close" id="closePlayer" type="button" aria-label="بستن پخش‌کننده">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="m6 6 12 12M18 6 6 18"></path></svg>
+          </button>
+        </div>
+        <button class="big-play" id="bigPlay" type="button" aria-label="پخش"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.7c0-.8.9-1.3 1.6-.9l10.1 6.1c.7.4.7 1.4 0 1.8L9.6 18.8c-.7-.4-1.6-.1-1.6-.9V5.7Z"></path></svg></button>
+        <div class="player-error" id="playerError" hidden role="alert" aria-live="assertive">
+          <strong class="player-error-title">پخش این فایل در Chrome ناموفق بود</strong>
+          <p id="playerErrorText">ممکن است کدک تصویر یا صدا در این مرورگر پشتیبانی نشود، حتی اگر پسوند فایل MP4 باشد.</p>
+          <small id="playerCodecInfo" class="player-codec-info"></small>
+          <div class="player-error-actions">
+            <button type="button" id="retryPlayerBtn">تلاش دوباره</button>
+            <button type="button" id="shareOriginalVideoBtn">باز کردن در پخش‌کننده دیگر</button>
+            <button type="button" id="downloadOriginalVideoBtn">دانلود فایل اصلی</button>
+          </div>
+          <small class="player-error-footnote">فایل اصلی داخل آرشیو تغییر نمی‌کند. تبدیل واقعی کدک باید با ابزار تبدیل ویدئو انجام شود.</small>
+        </div>
+        <div class="player-controls" id="playerControls">
+          <div class="seek-wrap" id="seekWrap"><input id="progressBar" class="progress" type="range" min="0" max="1000" value="0" step="1" aria-label="نوار پیشرفت ویدئو"></div>
+          <div class="control-row">
+            <button id="playPauseBtn" type="button" aria-label="پخش یا توقف"><svg id="playPauseIcon" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5.7c0-.8.9-1.3 1.6-.9l10.1 6.1c.7.4.7 1.4 0 1.8L9.6 18.8c-.7-.4-1.6-.1-1.6-.9V5.7Z"></path></svg></button>
+            <button id="rewindBtn" type="button" aria-label="۱۰ ثانیه عقب"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11a9 9 0 1 1 2.5 6.2M3 4v7h7"></path><path d="M12 8v8m0-8-2 2m2-2 2 2"></path></svg></button>
+            <button id="forwardBtn" type="button" aria-label="۱۰ ثانیه جلو"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11a9 9 0 1 0-2.5 6.2M21 4v7h-7"></path><path d="M12 8v8m0-8-2 2m2-2 2 2"></path></svg></button>
+            <div class="volume-wrap"><button id="muteBtn" type="button" aria-label="بی‌صدا کردن"><svg id="muteIcon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4V5Z"></path><path d="M15 9a5 5 0 0 1 0 6m3-9a9 9 0 0 1 0 12"></path></svg></button><input id="volumeRange" class="volume-range" type="range" min="0" max="1" step="0.05" value="1" aria-label="میزان صدا"></div>
+            <span class="time-label"><span id="currentTime">00:00</span> / <span id="durationTime">00:00</span></span><div class="control-spacer"></div>
+            <div class="settings-wrap"><button class="speed-btn" id="speedBtn" type="button" aria-label="سرعت پخش" aria-expanded="false">1×</button><div class="speed-menu" id="speedMenu" hidden><button type="button" data-speed="0.5">0.5×</button><button type="button" data-speed="0.75">0.75×</button><button type="button" data-speed="1" class="active">عادی · 1×</button><button type="button" data-speed="1.25">1.25×</button><button type="button" data-speed="1.5">1.5×</button><button type="button" data-speed="2">2×</button></div></div>
+            <button id="fullscreenBtn" type="button" aria-label="تمام صفحه"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"></path></svg></button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script src="./native-drive-adapter.js"></script>
+
+<script src="./js/archive-app.js"></script>
+
+<script src="./js/refractive-dock.js"></script>
+
+<script src="./js/audio-feedback.js"></script>
+
+</body>
+</html>
